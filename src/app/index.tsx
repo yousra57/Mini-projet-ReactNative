@@ -12,10 +12,12 @@ export default function HomeScreen() {
 
       <Text style={styles.city}>Strasbourg</Text>
 
-      <Text style={styles.temperature}>14°</Text>
+      <Text style={styles.emoji}> 🌤️</Text>
+
+      <Text style={styles.temperature}> 14°</Text>
 
       <Pressable style={styles.button} onPress={() => router.push("/villes")}>
-        <Text style={styles.buttonText}>Villes 🏡</Text>
+        <Text style={styles.buttonText}>Villes 🏙️</Text>
       </Pressable>
 
       <Pressable
@@ -31,42 +33,51 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff7f0",
+    backgroundColor: "#0F2A3D",
     padding: 25,
     paddingTop: 80,
   },
 
   logo: {
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: "bold",
-    color: "#ff7300",
+    color: "#ff9100",
     marginBottom: 60,
   },
 
   city: {
-    fontSize: 25,
+    fontSize: 30,
     fontWeight: "600",
-    color: "#202A3A",
+    color: "#FAF6F0",
   },
+
+  emoji: {
+    fontSize: 60,
+    marginLeft: 300,
+    marginTop: -74,
+  },
+
+  // icon: {
+  //   color: "#e6d3fc",
+  // },
 
   temperature: {
-    fontSize: 100,
+    fontSize: 115,
     textAlign: "center",
-    fontWeight: "600",
-    color: "#202A3A",
-    marginTop: 22,
+    fontWeight: "500",
+    color: "#FAF6F0",
+    marginTop: -22,
   },
 
-  // Entypo name="cloud" size={24} color="black" />
   button: {
-    backgroundColor: "#b472ff",
+    backgroundColor: "#ff9100",
     padding: 16,
     borderRadius: 12,
     marginTop: 25,
   },
 
   buttonText: {
-    color: "white",
+    color: "#FAF6F0",
     textAlign: "center",
     fontWeight: "bold",
     fontSize: 16,
@@ -76,12 +87,12 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#ca9cff",
+    borderColor: "#ff9100",
     marginTop: 15,
   },
 
   addButtonText: {
-    color: "#ff7300",
+    color: "#FAF6F0",
     textAlign: "center",
     fontWeight: "600",
   },

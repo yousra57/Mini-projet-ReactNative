@@ -22,6 +22,7 @@ export default function VillesScreen() {
           <Text style={styles.ville}>{item.nom}</Text>
         )}
       />
+      <View style={styles.card}>Bordeaux</View>
     </View>
   );
 }
@@ -37,5 +38,11 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: "#202A3A",
     marginBottom: 12,
+  },
+  card: {
+    color: "#cbd2de",
+    padding: 16,
+    borderRadius: 12,
+    marginTop: 25,
   },
 });
