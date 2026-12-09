@@ -2,18 +2,27 @@ import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return (
-    // navigation entre les écrans
+    // Ecran 1:  Accueil et navigation entre les écrans
     <Stack // écran parent de toutes les pages
       screenOptions={{
         headerShown: false,
+        headerBackButtonDisplayMode: "minimal", // bouton flèche retour pour tous les écrans
       }}
     >
       <Stack.Screen
-        name="nouvelle"
+        name="villes" // Ecran 2 : Liste des villes
         options={{
-          // formulaire d'ajout de ville
+          title: "Villes",
+          headerShown: true,
+          headerBackButtonDisplayMode: "minimal",
+        }}
+      />
+      <Stack.Screen
+        name="nouvelle" // Ecran 3 : formulaire d'ajout de ville
+        options={{
           presentation: "modal",
-          headerShown: false,
+          headerShown: true,
+          headerBackButtonDisplayMode: "minimal",
         }}
       />
     </Stack>

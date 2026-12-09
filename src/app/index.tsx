@@ -15,7 +15,7 @@ export default function HomeScreen() {
       <Text style={styles.temperature}>14°</Text>
 
       <Pressable style={styles.button} onPress={() => router.push("/villes")}>
-        <Text style={styles.buttonText}>Villes</Text>
+        <Text style={styles.buttonText}>Villes 🏡</Text>
       </Pressable>
 
       <Pressable
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: "#ca9cff",
+    backgroundColor: "#b472ff",
     padding: 16,
     borderRadius: 12,
     marginTop: 25,
