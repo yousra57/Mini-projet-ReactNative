@@ -20,6 +20,7 @@ export default function RootLayout() {
       <Stack.Screen
         name="nouvelle" // Ecran 3 : formulaire d'ajout de ville
         options={{
+          title: "Nouvelle",
           presentation: "modal",
           headerShown: true,
           headerBackButtonDisplayMode: "minimal",

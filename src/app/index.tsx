@@ -50,13 +50,14 @@ const styles = StyleSheet.create({
   },
 
   temperature: {
-    fontSize: 80,
+    fontSize: 100,
     textAlign: "center",
-    fontWeight: "bold",
+    fontWeight: "600",
     color: "#202A3A",
-    marginTop: 15,
+    marginTop: 22,
   },
 
+  // Entypo name="cloud" size={24} color="black" />
   button: {
     backgroundColor: "#b472ff",
     padding: 16,
