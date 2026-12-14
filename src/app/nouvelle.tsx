@@ -11,6 +11,7 @@ import {
 // nouveau import pour récup la fonction geocoding
 import { useState } from "react";
 import { chercherVilles, Ville } from "../api/geocoding";
+import { useVilles } from "../context/villes";
 
 export default function NouvelleScreen() {
   const router = useRouter();
@@ -22,6 +23,7 @@ export default function NouvelleScreen() {
   const [error, setError] = useState(false);
   const [erreurSaisie, setErreurSaisie] = useState(""); // validation du champs de saisie
   const [dejaCherche, setDejaCherche] = useState(false); // // une recherche a eu lieu : « Aucune ville trouvée » peut s'afficher
+  const { ajouter } = useVilles();
 
   //--- Gestion de la recherche
   async function chercher() {
@@ -35,7 +37,7 @@ export default function NouvelleScreen() {
     try {
       const villes = await chercherVilles(texte.trim());
       setResultats(villes); // réussite de la recherche de la ville
-      setDejaCherche(true); // pas d'affichage de "Aucune ville trouvée"
+      setDejaCherche(true); // la recherche a eu lieu
     } catch {
       setError(true); // si la recherche échoue : true = on lève une erreur
     } finally {
@@ -45,46 +47,60 @@ export default function NouvelleScreen() {
 
   return (
     <View style={styles.container}>
+      {/* Titre de la modal */}
       <Text style={styles.titre}>Ajouter une ville</Text>
 
+      {/* Texte de la saisie  */}
       <TextInput
         style={styles.input}
         value={texte}
         onChangeText={setTexte}
         placeholder="Nom de la ville"
-        placeholderTextColor="#8aa4b8"
+        placeholderTextColor="#a8b4bd"
         returnKeyType="search"
         onSubmitEditing={chercher}
       />
+      {/* Erreur de saisie : "TAPE AU MOINS 2 LETTRES" */}
       {erreurSaisie !== "" && <Text style={styles.erreur}>{erreurSaisie}</Text>}
 
+      {/* Bouton "RECHERCHE" */}
       <Pressable style={styles.bouton} onPress={chercher}>
         <Text style={styles.boutonTexte}>Rechercher</Text>
       </Pressable>
 
+      {/* En cas d'echec de téléchargement : MODE AVION */}
       {loading && <ActivityIndicator size="large" color="#ff9100" />}
       {error && (
-        <Text style={styles.erreur}>Impossible de chercher la ville ⚠️</Text>
+        <Text style={styles.erreur}>
+          Impossible de chercher la ville ⚠️ Veuillez vérifier votre connexion !
+        </Text>
       )}
+      {/* En cas de saisie qui ne correspond pas à un nom de ville */}
       {dejaCherche && !loading && !error && resultats.length === 0 && (
-        <Text style={styles.texte}>Aucune ville trouvée</Text>
+        <Text style={styles.texte}>Aucune ville trouvée...❌</Text>
       )}
 
+      {/* Résultats affichés si saisie correcte : liste des villes correspondantes à la recherche effectuée*/}
       <FlatList
         data={resultats}
         keyExtractor={(item) => String(item.id)}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
-          <Pressable onPress={() => console.log(item.name)}>
+          <Pressable
+            onPress={() => {
+              ajouter(item);
+              router.back();
+            }}
+          >
             <Text style={styles.texte}>
               {item.name}, {item.country}
             </Text>
           </Pressable>
         )}
       />
-
+      {/* Bouton : pouce retour */}
       <Pressable onPress={() => router.back()}>
-        <Text style={styles.texte}>👈</Text>
+        <Text style={styles.boutonRetour}>👈</Text>
       </Pressable>
     </View>
   );
@@ -139,7 +155,11 @@ const styles = StyleSheet.create({
   },
   texte: {
     color: "#FAF6F0",
-    fontSize: 35,
+    fontSize: 18,
+    paddingVertical: 20,
+  },
+  boutonRetour: {
+    fontSize: 32,
     paddingVertical: 20,
   },
 });
