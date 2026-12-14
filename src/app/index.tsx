@@ -8,11 +8,12 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.logo}>App Metéo 🌤️</Text>
+      <Text style={styles.logo}>App Météo 🌤️</Text>
 
-      <Text style={styles.city}>Strasbourg</Text>
-
-      <Text style={styles.emoji}> 🌤️</Text>
+      <View style={styles.ligne}>
+        <Text style={styles.ville}>Strasbourg</Text>
+        <Text style={styles.emoji}>🌤️</Text>
+      </View>
 
       <Text style={styles.temperature}> 14°</Text>
 
@@ -45,16 +46,21 @@ const styles = StyleSheet.create({
     marginBottom: 60,
   },
 
-  city: {
+  ville: {
     fontSize: 30,
     fontWeight: "600",
     color: "#FAF6F0",
   },
 
+  ligne: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
   emoji: {
     fontSize: 60,
-    marginLeft: 300,
-    marginTop: -74,
+    // marginLeft: 100,       // inutile
   },
 
   // icon: {
@@ -66,7 +72,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontWeight: "500",
     color: "#FAF6F0",
-    marginTop: -22,
+    // marginTop: -22,              // inutile
   },
 
   button: {
