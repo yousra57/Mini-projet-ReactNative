@@ -76,9 +76,12 @@ export default function NouvelleScreen() {
         </Text>
       )}
       {/* En cas de saisie qui ne correspond pas à un nom de ville */}
-      {dejaCherche && !loading && !error && resultats.length === 0 && (
-        <Text style={styles.texte}>Aucune ville trouvée...❌</Text>
-      )}
+      {dejaCherche &&
+        !loading &&
+        !error &&
+        resultats.length === 0 && ( // vide détecté
+          <Text style={styles.texte}>Aucune ville trouvée...❌</Text>
+        )}
 
       {/* Résultats affichés si saisie correcte : liste des villes correspondantes à la recherche effectuée*/}
       <FlatList

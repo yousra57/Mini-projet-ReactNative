@@ -4,16 +4,6 @@ import { useRouter } from "expo-router";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { useVilles } from "../context/villes";
 
-// Les villes en dur, pour l'instant
-// Chacune a un id unique
-// const VILLES = [
-//   { id: "1", nom: "Strasbourg" },
-//   { id: "2", nom: "Paris" },
-//   { id: "3", nom: "Lyon" },
-//   { id: "4", nom: "Marseille" },
-//   { id: "5", nom: "Rabat" },
-// ];
-
 export default function VillesScreen() {
   const router = useRouter();
   const { villes, villeActive, choisir } = useVilles();
@@ -25,6 +15,7 @@ export default function VillesScreen() {
         keyExtractor={(item) => String(item.id)}
         // Si la liste est vide : msg pour informer l'utilisateur qu'il n'a enregistrer aucune ville
         ListEmptyComponent={
+          // vide détecté, option de la FlatList
           <Text style={styles.vide}>Aucune ville enregistrée</Text>
         }
         renderItem={({ item }) => (
